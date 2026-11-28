@@ -48,7 +48,26 @@ function readAllProdutoRepository() {
     });
 }
 
+function deleteProdutoRepository(id) {
+    return new Promise((resolve, reject) => {
+        db.run(
+            `DELETE FROM produto WHERE id = ?`,
+            [id],
+            (error) => {
+                if (error) {
+                    reject(error);
+                } else {
+                    resolve({
+                        message: "Produto excluído com sucesso!"
+                    });
+                }
+            }
+        );
+    });
+}
+
 export default {
     createProdutoRepository,
-    readAllProdutoRepository
+    readAllProdutoRepository,
+    deleteProdutoRepository
 }

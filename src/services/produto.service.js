@@ -16,7 +16,18 @@ async function readAllProdutoService() {
     return produtos;
 }
 
+async function deleteProdutoServices(id) {
+    const mensagemRetorno = await produtoRepository.deleteProdutoRepository(id);
+
+    if (!mensagemRetorno) {
+        throw new Error("Erro ao deletar produto!");
+    }
+
+    return mensagemRetorno;
+}
+
 export default {
     createProdutoService,
-    readAllProdutoService
+    readAllProdutoService,
+    deleteProdutoServices
 }

@@ -22,7 +22,20 @@ async function readAllProdutoController(request, response) {
     }
 }
 
+async function deleteProdutoController(request, response) {
+    const { id } = request.params;
+
+    try {
+        const retorno = await produtoService.deleteProdutoServices(id);
+        response.status(200).send(retorno);       
+    } catch(error) {
+       response.status(400).send(error.message); 
+    }
+
+}
+
 export default {
     createProdutoController,
-    readAllProdutoController
+    readAllProdutoController,
+    deleteProdutoController
 }
