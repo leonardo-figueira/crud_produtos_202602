@@ -34,8 +34,23 @@ async function deleteProdutoController(request, response) {
 
 }
 
+async function updateProdutoController(request, response) {
+    const {id} = request.params;
+    const produtoAlterado = request.body;
+
+    try {
+        const produtoRetorno = await produtoService.updateProdutoService(id, produtoAlterado);
+
+        response.status(200).send(produtoRetorno);
+    } catch(error) {
+        response.status(400).send(error.message);
+    }
+
+}
+
 export default {
     createProdutoController,
     readAllProdutoController,
-    deleteProdutoController
+    deleteProdutoController,
+    updateProdutoController
 }

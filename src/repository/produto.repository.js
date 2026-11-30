@@ -66,8 +66,35 @@ function deleteProdutoRepository(id) {
     });
 }
 
+function updateProdutoRepository(id, produtoAlterado) {
+    return new Promise((resolve, reject) => {
+        const {
+            nome,
+            valor,
+            tipo
+        } = produtoAlterado;
+
+        db.run(
+            `UPDATE produto
+            SET nome  = ?,
+                valor = ?,
+                tipo  = ?
+            WHERE id = ?`,
+            [nome, valor, tipo, id],
+            (error) => {
+                if (error) {
+                    reject(error);
+                } else {
+                    resolve(produtoAlterado);
+                }
+            }
+        );
+    });
+}
+
 export default {
     createProdutoRepository,
     readAllProdutoRepository,
-    deleteProdutoRepository
+    deleteProdutoRepository,
+    updateProdutoRepository
 }

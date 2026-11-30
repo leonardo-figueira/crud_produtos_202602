@@ -9,5 +9,7 @@ produtoRouter.get("/produtos", produtoController.readAllProdutoController);
 
 produtoRouter.delete("/produtos/:id", produtoController.deleteProdutoController);
 
+produtoRouter.put("/produtos/:id", produtoController.updateProdutoController);
+
 export default produtoRouter;
 
